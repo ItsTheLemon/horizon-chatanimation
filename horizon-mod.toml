@@ -1,6 +1,6 @@
 id = "chatanimation"
 name = "ChatAnimation"
-version = "1.3.5-horizon.4"
+version = "1.3.5-26.3-horizon.4"
 authors = ["Ezzenix (original)", "ItsTheLemon (Horizon port)"]
 license = "MIT"
 api = "0.2"
@@ -14,8 +14,8 @@ credits = "Original mod: ChatAnimation by Ezzenix, https://modrinth.com/mod/chat
 homepage = "https://github.com/ItsTheLemon/horizon-chatanimation"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # ChatComponentMixin.addMessage (addMessage TAIL): Chat::push_message is the funnel every message
