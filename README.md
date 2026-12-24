@@ -15,8 +15,11 @@ A port of the Fabric mod [ChatAnimation](https://modrinth.com/mod/chatanimation)
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.3.5-horizon.4](https://github.com/ItsTheLemon/horizon-chatanimation/releases/tag/v1.3.5-horizon.4) | [chatanimation-1.3.5-horizon.4.hmod](https://github.com/ItsTheLemon/horizon-chatanimation/releases/download/v1.3.5-horizon.4/chatanimation-1.3.5-horizon.4.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.3.5-26.3-horizon.4](https://github.com/ItsTheLemon/horizon-chatanimation/releases/tag/v1.3.5-26.3-horizon.4) | [chatanimation-1.3.5-26.3-horizon.4.hmod](https://github.com/ItsTheLemon/horizon-chatanimation/releases/download/v1.3.5-26.3-horizon.4/chatanimation-1.3.5-26.3-horizon.4.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
+
+**About the 26.3 file:** Horizon's launcher builds native mods only for the newest Nightlies, which are all Minecraft 26.4.1 (checked on 24 December 2026). The 26.3 file is for people who run their own developer build of Nightly 2026-12-20. With the normal launcher, take the 26.4.1 file.
 
 ## About
 
@@ -90,7 +93,7 @@ Yes. It only changes how chat is drawn on your screen.
 2. Put it in the `horizon-native-mods` folder of your instance and turn it on in the Horizon launcher.
 3. Start the game. The launcher builds the mod and asks you to allow native code. Native mods run with your user rights, so only allow ones you trust. All the source is here to read.
 
-**Build it yourself:** `horizon-launcher native-build path/to/horizon-chatanimation`. The `main` branch is for Minecraft 26.4.1.
+**Build it yourself:** `horizon-launcher native-build path/to/horizon-chatanimation`. The `main` branch is for Minecraft 26.4.1, and the [`mc-26.3`](https://github.com/ItsTheLemon/horizon-chatanimation/tree/mc-26.3) branch is for 26.3.
 
 ## Credits
 
