@@ -1,0 +1,154 @@
+id = "chatanimation"
+name = "ChatAnimation"
+version = "1.3.5-horizon.4"
+authors = ["Ezzenix (original)", "ItsTheLemon (Horizon port)"]
+license = "MIT"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+# EmLib's reset icon.
+namespaces = ["emlib"]
+ported_from = { id = "chatanimation", version = "1.3.5", license = "MIT", url = "https://github.com/Ezzenix/ChatAnimation" }
+description = "New chat messages slide and fade in, and the chat box slides into place. Unofficial Horizon port of ChatAnimation by Ezzenix, https://github.com/Ezzenix/ChatAnimation."
+credits = "Original mod: ChatAnimation by Ezzenix, https://modrinth.com/mod/chatanimation"
+homepage = "https://github.com/ItsTheLemon/horizon-chatanimation"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# ChatComponentMixin.addMessage (addMessage TAIL): Chat::push_message is the funnel every message
+# added to the chat takes.
+[[native.mixin]]
+id = "add_message"
+target = "horizon_client_render::chat::Chat::push_message"
+kind = "RETURN"
+helper = "src/mixins/add_message.rs"
+bindings = [{ name = "value", ty = "()", value = "$value" }]
+
+# GuiMessageLineMixin.afterInit (GuiMessage.Line.<init> TAIL) and injectIndicator (tag() -> null):
+# Chat::add_lines makes the lines (on new messages and on rewraps, as refreshTrimmedMessages does).
+[[native.mixin]]
+id = "line_init"
+target = "horizon_client_render::chat::Chat::add_lines"
+kind = "RETURN"
+helper = "src/mixins/line_init.rs"
+bindings = [
+  { name = "value", ty = "usize", value = "$value" },
+  { name = "chat", ty = "&mut Chat", value = "&mut *self" },
+]
+
+# ChatComponentMixin.modifyChatOpacity (forEachLine's `opacity` STORE): the opacity is worked out inside the
+# chat's own drawing, so the lines are measured before that call and their alpha is set after it.
+[[native.mixin]]
+id = "chat_lines_before"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+kind = "BEFORE_CALL"
+selector = "self.ui.chat.draw_at"
+require = 1
+ordinal = 0
+helper = "src/mixins/chat_lines_before.rs"
+bindings = [
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+  { name = "batch", ty = "&HudBatch", value = "&*batch" },
+  { name = "now", ty = "&f32", value = "$local_ref:now:0" },
+]
+
+[[native.mixin]]
+id = "chat_lines_after"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+kind = "AFTER_CALL"
+selector = "self.ui.chat.draw_at"
+require = 1
+ordinal = 0
+result = "()"
+helper = "src/mixins/chat_lines_after.rs"
+bindings = [{ name = "batch", ty = "&mut HudBatch", value = "&mut *batch" }]
+
+# ChatComponentMixin.wrapRender (WrapOperation on the inner extractRenderState): the chat's
+# draw_at call in Game::draw_chat takes the translation as its offset.
+[[native.mixin]]
+id = "wrap_render"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+kind = "MODIFY_ARG"
+selector = "self.ui.chat.draw_at"
+require = 1
+ordinal = 0
+argument = 4
+helper = "src/mixins/wrap_render.rs"
+bindings = [
+  { name = "value", ty = "[f32; 2]", value = "$value" },
+  { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+# ChatScreenMixin.calculateDisplacement, once per frame before the chat screen draws.
+[[native.mixin]]
+id = "chat_screen_frame"
+target = "horizon_client::game::chat::Game<'_>::draw_chat_screen"
+kind = "BEFORE_CALL"
+selector = "screen.draw"
+require = 1
+ordinal = 0
+helper = "src/mixins/chat_screen_frame.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+# ChatScreenMixin.wrapBackgroundFill + wrapScreenRender: those draws painted translated.
+[[native.mixin]]
+id = "wrap_screen_render"
+target = "horizon_client::game::chat::Game<'_>::draw_chat_screen"
+kind = "WRAP_OPERATION"
+selector = "horizon_client::screen_draw::paint"
+require = 2
+ordinal = 0
+helper = "src/mixins/wrap_screen_render.rs"
+bindings = [
+  { name = "batch", ty = "&mut HudBatch", value = "$arg0" },
+  { name = "atlas", ty = "&horizon_client::hud::HudAtlas", value = "$arg1" },
+  { name = "draws", ty = "&Vec<horizon_client::screen_draw::Draw>", value = "$arg2" },
+  { name = "original", ty = "impl FnOnce(&mut HudBatch, &horizon_client::hud::HudAtlas, &Vec<horizon_client::screen_draw::Draw>) -> Option<usize>", value = "$operation" },
+]
+
+# GuiMessageLineMixin.injectIndicator (GuiMessage.Line.tag HEAD): read by the chat's draw and by the
+# focused chat's tag tooltip and icon. Horizon sets hide_indicator above this call.
+[[native.mixin]]
+id = "hide_indicator"
+target = "horizon_client::game::chat::Game<'_>::draw_chat"
+kind = "BEFORE_CALL"
+selector = "self.native_customize_chat_overlay"
+require = 1
+ordinal = 0
+helper = "src/mixins/hide_indicator.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "focused_tags"
+target = "horizon_client::game::chat::Game<'_>::draw_chat_screen"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.ui.chat.focused_tags(&self.gui.atlas.font, height, cx, cy)"
+require = 1
+ordinal = 0
+helper = "src/mixins/focused_tags.rs"
+bindings = [{ name = "value", ty = "(Option<Text>, Vec<horizon_client::hud_layout::GuiDraw>)", value = "$value" }]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
