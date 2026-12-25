@@ -14,6 +14,7 @@ A port of the Fabric mod [ChatAnimation](https://modrinth.com/mod/chatanimation)
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [1.3.5-horizon.5](https://github.com/ItsTheLemon/horizon-chatanimation/releases/tag/v1.3.5-horizon.5) | [chatanimation-1.3.5-horizon.5.hmod](https://github.com/ItsTheLemon/horizon-chatanimation/releases/download/v1.3.5-horizon.5/chatanimation-1.3.5-horizon.5.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [1.3.5-horizon.4](https://github.com/ItsTheLemon/horizon-chatanimation/releases/tag/v1.3.5-horizon.4) | [chatanimation-1.3.5-horizon.4.hmod](https://github.com/ItsTheLemon/horizon-chatanimation/releases/download/v1.3.5-horizon.4/chatanimation-1.3.5-horizon.4.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [1.3.5-26.3-horizon.4](https://github.com/ItsTheLemon/horizon-chatanimation/releases/tag/v1.3.5-26.3-horizon.4) | [chatanimation-1.3.5-26.3-horizon.4.hmod](https://github.com/ItsTheLemon/horizon-chatanimation/releases/download/v1.3.5-26.3-horizon.4/chatanimation-1.3.5-26.3-horizon.4.hmod) |
 
