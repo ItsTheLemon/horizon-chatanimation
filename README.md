@@ -8,7 +8,7 @@ A port of the Fabric mod [ChatAnimation](https://modrinth.com/mod/chatanimation)
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The text field on its way up](screenshots/open1.jpg)
+![New messages pop in without the mod and slide in with it](screenshots/compare.gif)
 
 ## Download
 
@@ -47,8 +47,8 @@ With ChatAnimation a new message slides up and fades in. The text box slides int
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Messages in place](screenshots/old.jpg)
-*Messages in place*
+![The text field on its way up](screenshots/open1.jpg)
+*The text field on its way up*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
